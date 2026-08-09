@@ -20,36 +20,37 @@ class OnboardingPage extends StatelessWidget {
 
     return Stack(
       children: <Widget>[
-        // Headline Title
+        // Headline Title and Body Description wrapped in a Column to prevent overlap
         Positioned(
           left: 28,
           right: 28,
-          top: (379.5 * hScale) - 44.0, // Center Y: 379.5, Height: 88
-          child: Text(
-            item.title,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.poppins(
-              fontSize: 24,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-              height: 1.35,
-            ),
-          ),
-        ),
-        // Body Description
-        Positioned(
-          left: 28,
-          right: 28,
-          top: (479.5 * hScale) - 19.0, // Center Y: 479.5, Height: 38
-          child: Text(
-            item.description,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.poppins(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              color: Colors.white.withValues(alpha: 0.9),
-              height: 1.5,
-            ),
+          top: (379.5 * hScale) - 44.0, // Start position of the title
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                item.title,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                  height: 1.35,
+                ),
+              ),
+              SizedBox(height: 32.0 * hScale), // Gap between title and description
+              Text(
+                item.description,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.white.withValues(alpha: 0.9),
+                  height: 1.5,
+                ),
+              ),
+            ],
           ),
         ),
       ],

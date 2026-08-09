@@ -1,64 +1,64 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
 /// Reusable curved blue header for authentication screens matching Figma design.
 class AuthHeader extends StatelessWidget {
-  const AuthHeader({super.key});
+  final String title;
+  final String subtitle;
+
+  const AuthHeader({
+    super.key,
+    required this.title,
+    required this.subtitle,
+  });
 
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
-    final double headerHeight = size.height * 0.35;
+    final double headerHeight = size.height * 0.38;
 
     return ClipPath(
       clipper: _CurvedHeaderClipper(),
       child: Container(
         width: double.infinity,
         height: headerHeight,
-        decoration: const BoxDecoration(
-          gradient: AppColors.brandGradient,
-        ),
+        color: AppColors.brandDarkBlue, // Solid brand color #001E75
         child: SafeArea(
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 24.0, right: 24.0, top: 20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                // Delta logo icon painter
-                CustomPaint(
-                  size: const Size(26, 26),
-                  painter: _HeaderLogoPainter(),
+                // Standalone white APTFLOW logo SVG
+                SvgPicture.asset(
+                  'assets/svgs/aptflow_auth_logo.svg',
+                  width: 42,
+                  height: 47,
+                  fit: BoxFit.contain,
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(height: 24),
+                // Heading
                 Text(
-                  'aptflow',
+                  title,
                   style: GoogleFonts.poppins(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
                     color: Colors.white,
-                    letterSpacing: -1.0,
+                    height: 1.2,
                   ),
                 ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.5),
-                      width: 1,
-                    ),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    'BETA',
-                    style: GoogleFonts.poppins(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white.withValues(alpha: 0.9),
-                      letterSpacing: 0.5,
-                    ),
+                const SizedBox(height: 6),
+                // Subtitle
+                Text(
+                  subtitle,
+                  style: GoogleFonts.poppins(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                    color: Colors.white.withValues(alpha: 0.85),
+                    height: 1.4,
                   ),
                 ),
               ],
@@ -70,24 +70,21 @@ class AuthHeader extends StatelessWidget {
   }
 }
 
-/// Custom Clipper to render the smooth curved bottom of the AuthHeader
+/// Custom Clipper to render the smooth large curved bottom of the AuthHeader
 class _CurvedHeaderClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
     final Path path = Path();
-    path.lineTo(0, size.height - 48);
-
-    // Smooth bezier curve along the bottom of the header
-    final Offset controlPoint = Offset(size.width * 0.5, size.height + 20);
-    final Offset endPoint = Offset(size.width, size.height - 48);
-
+    path.lineTo(0, size.height * 0.8);
+    
+    // Large, smooth curve sweeping from bottom-left up to the middle-right
     path.quadraticBezierTo(
-      controlPoint.dx,
-      controlPoint.dy,
-      endPoint.dx,
-      endPoint.dy,
+      size.width * 0.35,
+      size.height * 1.05,
+      size.width,
+      size.height * 0.58,
     );
-
+    
     path.lineTo(size.width, 0);
     path.close();
     return path;
@@ -97,26 +94,3 @@ class _CurvedHeaderClipper extends CustomClipper<Path> {
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
-/// Delta icon painter for APTFLOW header logo
-class _HeaderLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.fill;
-
-    final Path path = Path()
-      ..moveTo(size.width * 0.1, size.height * 0.85)
-      ..lineTo(size.width * 0.5, size.height * 0.15)
-      ..lineTo(size.width * 0.9, size.height * 0.85)
-      ..lineTo(size.width * 0.65, size.height * 0.85)
-      ..lineTo(size.width * 0.5, size.height * 0.55)
-      ..lineTo(size.width * 0.35, size.height * 0.85)
-      ..close();
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}

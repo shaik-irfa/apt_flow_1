@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import 'widgets/auth_header.dart';
 import 'widgets/divider_with_text.dart';
 import 'widgets/phone_number_field.dart';
@@ -48,12 +46,15 @@ class _LoginScreenState extends State<LoginScreen> {
     final Size size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
           children: <Widget>[
             // Curved Blue Brand Header
-            const AuthHeader(),
+            const AuthHeader(
+              title: 'Sign In or Sign up',
+              subtitle: 'Make sure your account keep secure',
+            ),
 
             // Form Container
             Padding(
@@ -63,25 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    const SizedBox(height: 8),
-                    Text(
-                      'Sign In or Sign Up',
-                      style: GoogleFonts.poppins(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Enter your 10-digit mobile number to get started.',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
 
                     // Mobile Number Field
                     PhoneNumberField(
@@ -92,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         }
                       },
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
 
                     // Primary Sign In Action Button
                     PrimaryButton(
@@ -103,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     // Divider with "or"
                     const DividerWithText(text: 'or'),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 28),
 
                     // Social Sign In Buttons
                     Row(

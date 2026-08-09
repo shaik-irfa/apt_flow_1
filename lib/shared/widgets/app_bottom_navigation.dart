@@ -127,7 +127,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = isSelected ? Colors.white : Colors.white60;
+    final Color color = isSelected ? Colors.white : Colors.white.withValues(alpha: 0.7);
 
     return InkWell(
       onTap: onTap,

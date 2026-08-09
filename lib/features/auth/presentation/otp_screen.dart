@@ -25,7 +25,7 @@ class _OtpScreenState extends State<OtpScreen> {
   String? _errorMessage;
 
   void _onVerifyPressed() {
-    if (_enteredOtp.length == 6) {
+    if (_enteredOtp.length == 5) {
       setState(() {
         _errorMessage = null;
       });
@@ -33,7 +33,7 @@ class _OtpScreenState extends State<OtpScreen> {
       context.go('/dashboard');
     } else {
       setState(() {
-        _errorMessage = 'Please enter complete 6-digit verification code';
+        _errorMessage = 'Please enter complete 5-digit verification code';
       });
     }
   }
@@ -55,15 +55,17 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
-    final String displayPhone = widget.phoneNumber ?? '+91 XXXXX XXXXX';
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
           children: <Widget>[
             // Curved Blue Brand Header
-            const AuthHeader(),
+            const AuthHeader(
+              title: 'Verify with OTP',
+              subtitle: 'Make sure your account keep secure',
+            ),
 
             // OTP Input Container
             Padding(
@@ -71,27 +73,9 @@ class _OtpScreenState extends State<OtpScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  const SizedBox(height: 8),
-                  Text(
-                    'Verify with OTP',
-                    style: GoogleFonts.poppins(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Sent to $displayPhone',
-                    style: GoogleFonts.poppins(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
 
-                  // 6-Digit OTP Field
+                  // 5-Digit OTP Field
                   OTPField(
                     onChanged: (String otp) {
                       setState(() {
@@ -121,18 +105,18 @@ class _OtpScreenState extends State<OtpScreen> {
                     ),
                   ],
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
 
                   // Resend OTP section
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Text(
-                        "Haven't received? ",
+                        "Haven’t Received? ",
                         style: GoogleFonts.poppins(
-                          fontSize: 13,
+                          fontSize: 14,
                           fontWeight: FontWeight.w400,
-                          color: AppColors.textSecondary,
+                          color: const Color(0xFF64748B), // slate-500 gray
                         ),
                       ),
                       GestureDetector(
@@ -140,9 +124,9 @@ class _OtpScreenState extends State<OtpScreen> {
                         child: Text(
                           'Resend OTP',
                           style: GoogleFonts.poppins(
-                            fontSize: 13,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.primary,
+                            color: const Color(0xFF001E75), // Primary blue
                           ),
                         ),
                       ),
@@ -153,7 +137,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   // Primary Verify Button
                   PrimaryButton(
                     title: 'Verify',
-                    isEnabled: _enteredOtp.length == 6,
+                    isEnabled: _enteredOtp.length == 5,
                     onPressed: _onVerifyPressed,
                   ),
                   SizedBox(height: size.height * 0.05),

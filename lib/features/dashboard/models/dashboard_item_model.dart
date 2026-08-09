@@ -26,16 +26,16 @@ class DashboardItemModel {
     ),
     DashboardItemModel(
       title: 'Bills & Acc.',
-      icon: Icons.receipt_long_outlined,
+      icon: Icons.price_change_outlined,
     ),
     DashboardItemModel(
       title: 'Complaints',
-      icon: Icons.thumb_down_outlined,
+      icon: Icons.thumbs_up_down_outlined,
       routePath: '/complaints',
     ),
     DashboardItemModel(
       title: 'Planner',
-      icon: Icons.calendar_month_outlined,
+      icon: Icons.event_available_outlined,
     ),
     DashboardItemModel(
       title: 'Vendors',
@@ -44,7 +44,7 @@ class DashboardItemModel {
     ),
     DashboardItemModel(
       title: 'MoM\'s',
-      icon: Icons.description_outlined,
+      icon: Icons.groups_outlined,
       routePath: '/mom',
     ),
     DashboardItemModel(
@@ -57,7 +57,7 @@ class DashboardItemModel {
   static const List<DashboardItemModel> myFlatItems = <DashboardItemModel>[
     DashboardItemModel(
       title: 'Details',
-      icon: Icons.house_outlined,
+      icon: Icons.assignment_outlined,
     ),
     DashboardItemModel(
       title: 'Tenant',

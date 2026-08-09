@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/theme/app_colors.dart';
-
-/// Reusable phone number entry field with +91 country code pill and 10-digit numeric validation.
-class PhoneNumberField extends StatelessWidget {
+/// Reusable phone number entry field with integrated +91. prefix, divider, and single-container styling matching Figma design.
+class PhoneNumberField extends StatefulWidget {
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
   final FormFieldValidator<String>? validator;
@@ -18,114 +16,157 @@ class PhoneNumberField extends StatelessWidget {
   });
 
   @override
+  State<PhoneNumberField> createState() => _PhoneNumberFieldState();
+}
+
+class _PhoneNumberFieldState extends State<PhoneNumberField> {
+  final FocusNode _focusNode = FocusNode();
+  bool _isFocused = false;
+  String? _errorText;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(() {
+      setState(() {
+        _isFocused = _focusNode.hasFocus;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final bool hasError = _errorText != null;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
           'Mobile Number',
           style: GoogleFonts.poppins(
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: AppColors.textSecondary,
+            color: const Color(0xFF475569), // Slate grey label
           ),
         ),
         const SizedBox(height: 8),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            // Country Code Pill (+91)
-            Container(
-              height: 52,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceVariant,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    '🇮🇳',
-                    style: GoogleFonts.poppins(fontSize: 18),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    '+91',
-                    style: GoogleFonts.poppins(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  const Icon(
-                    Icons.arrow_drop_down,
-                    color: AppColors.textSecondary,
-                    size: 20,
-                  ),
-                ],
-              ),
+        Container(
+          height: 52,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: hasError
+                  ? const Color(0xFFDC2626) // Error red border
+                  : (_isFocused ? const Color(0xFF001E75) : const Color(0xFFCBD5E1)), // Focused blue or slate-300 border
+              width: _isFocused || hasError ? 1.5 : 1.0,
             ),
-            const SizedBox(width: 10),
-            // 10-Digit Mobile Number Input
-            Expanded(
-              child: TextFormField(
-                controller: controller,
-                keyboardType: TextInputType.number,
-                maxLength: 10,
-                onChanged: onChanged,
-                validator: validator ?? _defaultValidator,
-                inputFormatters: <TextInputFormatter>[
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(10),
-                ],
-                style: GoogleFonts.poppins(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                  letterSpacing: 1.0,
-                ),
-                decoration: InputDecoration(
-                  hintText: 'Enter mobile number',
-                  hintStyle: GoogleFonts.poppins(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.textMuted,
-                    letterSpacing: 0,
+          ),
+          child: Row(
+            children: <Widget>[
+              // +91. country prefix box
+              Container(
+                width: 65,
+                height: 52,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFF1F5F9), // Light grey background
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(7),
+                    bottomLeft: Radius.circular(7),
                   ),
-                  counterText: '',
-                  filled: true,
-                  fillColor: AppColors.surfaceVariant,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 14,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(
-                      color: AppColors.primary,
-                      width: 2,
+                  border: Border(
+                    right: BorderSide(
+                      color: Color(0xFFCBD5E1), // Divider line
+                      width: 1.0,
                     ),
                   ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.error),
+                ),
+                child: Text(
+                  '+91.',
+                  style: GoogleFonts.poppins(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF0F172A),
                   ),
                 ),
               ),
-            ),
-          ],
+              // Mobile Number Input field
+              Expanded(
+                child: TextFormField(
+                  controller: widget.controller,
+                  focusNode: _focusNode,
+                  keyboardType: TextInputType.phone,
+                  maxLength: 10,
+                  onChanged: (String val) {
+                    if (widget.onChanged != null) {
+                      widget.onChanged!(val);
+                    }
+                    if (_errorText != null) {
+                      setState(() {
+                        _errorText = widget.validator != null
+                            ? widget.validator!(val)
+                            : _defaultValidator(val);
+                      });
+                    }
+                  },
+                  validator: (String? val) {
+                    final String? err = widget.validator != null
+                        ? widget.validator!(val)
+                        : _defaultValidator(val);
+                    setState(() {
+                      _errorText = err;
+                    });
+                    return err;
+                  },
+                  inputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(10),
+                  ],
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF0F172A),
+                    letterSpacing: 1.5,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Enter mobile number',
+                    hintStyle: GoogleFonts.poppins(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: const Color(0xFF94A3B8),
+                      letterSpacing: 0,
+                    ),
+                    counterText: '',
+                    border: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                    errorStyle: const TextStyle(height: 0, fontSize: 0),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
+        if (hasError) ...[
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: Text(
+              _errorText!,
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                color: const Color(0xFFDC2626),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

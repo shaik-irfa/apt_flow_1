@@ -53,26 +53,22 @@ class _AnnouncementCardState extends State<AnnouncementCard> {
   Widget build(BuildContext context) {
     if (widget.announcements.isEmpty) return const SizedBox.shrink();
 
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20.0),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE8E8E8), width: 1),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+    return Column(
+      children: <Widget>[
+        // The Decorated Announcement Card Container
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 20.0),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF2FAFF), // Exact Figma background #F2FAFF
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: const Color(0xFFB0DBEA), // Exact Figma border #B0DBEA
+              width: 1.0,
+            ),
           ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: <Widget>[
-            // Auto-sliding PageView for Announcement Items
-            SizedBox(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
+            child: SizedBox(
               height: 70,
               child: PageView.builder(
                 controller: _pageController,
@@ -85,12 +81,12 @@ class _AnnouncementCardState extends State<AnnouncementCard> {
                 itemBuilder: (BuildContext context, int index) {
                   final AnnouncementModel current = widget.announcements[index];
                   return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
                       // Circular Megaphone Icon Container
                       Container(
-                        width: 48,
-                        height: 48,
+                        width: 44,
+                        height: 44,
                         decoration: const BoxDecoration(
                           color: AppColors.brandDarkBlue,
                           shape: BoxShape.circle,
@@ -98,7 +94,7 @@ class _AnnouncementCardState extends State<AnnouncementCard> {
                         child: Icon(
                           current.icon,
                           color: Colors.white,
-                          size: 24,
+                          size: 22,
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -111,7 +107,7 @@ class _AnnouncementCardState extends State<AnnouncementCard> {
                           style: GoogleFonts.poppins(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
-                            color: AppColors.textPrimary,
+                            color: const Color(0xFF001723), // Dark text #001723
                             height: 1.4,
                           ),
                         ),
@@ -121,29 +117,29 @@ class _AnnouncementCardState extends State<AnnouncementCard> {
                 },
               ),
             ),
-            const SizedBox(height: 10),
-            // Bottom Page Indicator Dots
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List<Widget>.generate(widget.announcements.length, (int index) {
-                final bool isActive = index == _currentIndex;
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  height: 4,
-                  width: 24,
-                  decoration: BoxDecoration(
-                    color: isActive
-                        ? AppColors.brandDarkBlue
-                        : const Color(0xFFE0E0E0),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                );
-              }),
-            ),
-          ],
+          ),
         ),
-      ),
+        const SizedBox(height: 14),
+        // Horizontal Page Indicators (rendered OUTSIDE the card box)
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List<Widget>.generate(widget.announcements.length, (int index) {
+            final bool isActive = index == _currentIndex;
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              height: 4,
+              width: 24,
+              decoration: BoxDecoration(
+                color: isActive
+                    ? AppColors.brandDarkBlue // Active: #001E75
+                    : const Color(0xFFE0F2FE), // Inactive: #E0F2FE
+                borderRadius: BorderRadius.circular(2),
+              ),
+            );
+          }),
+        ),
+      ],
     );
   }
 }

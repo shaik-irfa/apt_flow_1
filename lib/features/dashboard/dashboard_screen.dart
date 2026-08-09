@@ -23,7 +23,7 @@ class DashboardScreen extends StatelessWidget {
             // Top Light Blue Section enclosing Header and Announcement
             Container(
               width: double.infinity,
-              color: const Color(0xFFEDF4FC),
+              color: const Color(0xFFE0F2FE), // Exact Figma light blue #E0F2FE
               child: Column(
                 children: const <Widget>[
                   DashboardHeader(),
@@ -34,15 +34,19 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
 
-            // Category Section 1: APARTMENT/ ASSOCIATION
+            // Category Section 1: APARTMENT / ASSOCIATION
             const DashboardSection(
-              title: 'Apartment/ Association',
+              title: 'Apartment / Association',
               items: DashboardItemModel.associationItems,
             ),
 
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-              child: Divider(color: Color(0xFFF0F4F8), thickness: 2),
+              padding: EdgeInsets.symmetric(vertical: 20.0),
+              child: Divider(
+                color: Color(0xFFE5E7EB), // Exact separator #E5E7EB
+                thickness: 1,
+                height: 1,
+              ),
             ),
 
             // Category Section 2: MY FLAT
@@ -52,8 +56,12 @@ class DashboardScreen extends StatelessWidget {
             ),
 
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-              child: Divider(color: Color(0xFFF0F4F8), thickness: 2),
+              padding: EdgeInsets.symmetric(vertical: 20.0),
+              child: Divider(
+                color: Color(0xFFE5E7EB), // Exact separator #E5E7EB
+                thickness: 1,
+                height: 1,
+              ),
             ),
 
             // Category Section 3: ENTERTAINMENT & UTILITIES

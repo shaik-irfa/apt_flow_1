@@ -25,83 +25,83 @@ class DashboardHeader extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      height: size.height * 0.23,
       decoration: const BoxDecoration(
         color: AppColors.brandDarkBlue,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                // Notification Bell Icon Top Right
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    // User Profile Avatar Circle
-                    Container(
-                      width: 68,
-                      height: 68,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFD0E8FF),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.person,
-                        size: 46,
-                        color: Color(0xFF8BBCE8),
-                      ),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 20.0, right: 20.0, top: 12.0, bottom: 28.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              // Notification Bell Icon Top Right
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  // User Profile Avatar Circle
+                  Container(
+                    width: 68,
+                    height: 68,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFD0E8FF),
+                      shape: BoxShape.circle,
                     ),
-                    IconButton(
-                      onPressed: onNotificationTap ??
-                          () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  'Notifications coming soon',
-                                  style: GoogleFonts.poppins(),
-                                ),
-                                duration: const Duration(seconds: 1),
-                              ),
-                            );
-                          },
-                      icon: const Icon(
-                        Icons.notifications_outlined,
-                        color: Colors.white,
-                        size: 26,
-                      ),
+                    child: const Icon(
+                      Icons.person,
+                      size: 46,
+                      color: Color(0xFF8BBCE8),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-
-                // User Full Name
-                Text(
-                  userName,
-                  style: GoogleFonts.poppins(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                    letterSpacing: -0.3,
                   ),
-                ),
-                const SizedBox(height: 8),
+                  IconButton(
+                    onPressed: onNotificationTap ??
+                        () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Notifications coming soon',
+                                style: GoogleFonts.poppins(),
+                              ),
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        },
+                    icon: const Icon(
+                      Icons.notifications_outlined,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
 
-                // Role Badges: "Owner" & "# 101"
-                Row(
-                  children: <Widget>[
-                    _BadgePill(label: userRole),
-                    const SizedBox(width: 8),
-                    _BadgePill(label: flatNumber),
-                  ],
+              // User Full Name
+              Text(
+                userName,
+                style: GoogleFonts.poppins(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  letterSpacing: -0.3,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 8),
+
+              // Role Badges: "Owner" & "#101"
+              Row(
+                children: <Widget>[
+                  _BadgePill(label: userRole),
+                  const SizedBox(width: 8),
+                  _BadgePill(label: flatNumber),
+                ],
+              ),
+            ],
           ),
         ),
+      ),
     );
   }
 }
@@ -124,7 +124,7 @@ class _BadgePill extends StatelessWidget {
         style: GoogleFonts.poppins(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          color: AppColors.brandDarkBlue, // Primary dark blue #001E75
         ),
       ),
     );

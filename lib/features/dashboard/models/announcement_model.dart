@@ -13,7 +13,7 @@ class AnnouncementModel {
   static const List<AnnouncementModel> defaultAnnouncements = <AnnouncementModel>[
     AnnouncementModel(
       text:
-          'Prior to joining company, she spent years at infosys, where he held a wide joining company, she spent 20+ years Infosys, where he held a wide',
+          'Prior to joining company, she spent years at Infosys, where he held a wide joining company, she spent 20+ years Infosys, where he held a wide',
       icon: Icons.campaign_outlined,
     ),
     AnnouncementModel(

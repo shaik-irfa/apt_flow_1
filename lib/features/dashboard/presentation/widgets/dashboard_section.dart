@@ -18,6 +18,17 @@ class DashboardSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Split the items into rows of maximum 4 items
+    final List<List<DashboardItemModel>> rows = <List<DashboardItemModel>>[];
+    for (int i = 0; i < items.length; i += 4) {
+      rows.add(
+        items.sublist(
+          i,
+          i + 4 > items.length ? items.length : i + 4,
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
@@ -32,23 +43,30 @@ class DashboardSection extends StatelessWidget {
             color: AppColors.brandDarkBlue,
           ),
         ),
-        const SizedBox(height: 16),
-        // 4-Column Grid View
+        const SizedBox(height: 20),
+        // 4-Column Row-based Grid to prevent any clipping/overflows
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: items.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              mainAxisSpacing: 16,
-              crossAxisSpacing: 12,
-              childAspectRatio: 0.85,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              return DashboardGridItem(item: items[index]);
-            },
+          child: Column(
+            children: rows.map((List<DashboardItemModel> rowItems) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List<Widget>.generate(4, (int index) {
+                    if (index < rowItems.length) {
+                      return Expanded(
+                        child: DashboardGridItem(item: rowItems[index]),
+                      );
+                    } else {
+                      return const Expanded(
+                        child: SizedBox.shrink(),
+                      );
+                    }
+                  }),
+                ),
+              );
+            }).toList(),
           ),
         ),
       ],
